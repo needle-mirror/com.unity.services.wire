@@ -38,7 +38,6 @@
 
 using System;
 using System.Runtime.Serialization;
-using System.Security.Permissions;
 
 namespace UnityWebSocketSharp.Net
 {
@@ -81,6 +80,9 @@ namespace UnityWebSocketSharp.Net
         /// <exception cref="ArgumentNullException">
         /// <paramref name="serializationInfo"/> is <see langword="null"/>.
         /// </exception>
+#if NET8_0_OR_GREATER
+        [Obsolete(DiagnosticId = "SYSLIB0051")]
+#endif
         protected CookieException(
             SerializationInfo serializationInfo, StreamingContext streamingContext
         )
@@ -118,12 +120,9 @@ namespace UnityWebSocketSharp.Net
         /// <exception cref="ArgumentNullException">
         /// <paramref name="serializationInfo"/> is <see langword="null"/>.
         /// </exception>
-        [
-            SecurityPermission(
-                SecurityAction.LinkDemand,
-                Flags = SecurityPermissionFlag.SerializationFormatter
-            )
-        ]
+#if NET8_0_OR_GREATER
+        [Obsolete(DiagnosticId = "SYSLIB0051")]
+#endif
         public override void GetObjectData(
             SerializationInfo serializationInfo, StreamingContext streamingContext
         )
@@ -149,13 +148,9 @@ namespace UnityWebSocketSharp.Net
         /// <exception cref="ArgumentNullException">
         /// <paramref name="serializationInfo"/> is <see langword="null"/>.
         /// </exception>
-        [
-            SecurityPermission(
-                SecurityAction.LinkDemand,
-                Flags = SecurityPermissionFlag.SerializationFormatter,
-                SerializationFormatter = true
-            )
-        ]
+#if NET8_0_OR_GREATER
+        [Obsolete(DiagnosticId = "SYSLIB0051")]
+#endif
         void ISerializable.GetObjectData(
             SerializationInfo serializationInfo, StreamingContext streamingContext
         )

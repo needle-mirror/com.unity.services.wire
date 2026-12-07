@@ -164,7 +164,7 @@ namespace UnityWebSocketSharp
             _maxRetryCountForConnect = 10;
             EmptyBytes = new byte[0];
             FragmentLength = 1016;
-            RandomNumber = new RNGCryptoServiceProvider();
+            RandomNumber = RandomNumberGenerator.Create();
         }
 
         #endregion
@@ -2735,13 +2735,15 @@ namespace UnityWebSocketSharp
 
         internal static string CreateResponseKey(string base64Key)
         {
-            SHA1 sha1 = new SHA1CryptoServiceProvider();
-
             var src = base64Key + _guid;
             var bytes = src.GetUTF8EncodedBytes();
-            var key = sha1.ComputeHash(bytes);
 
-            return Convert.ToBase64String(key);
+            using (var sha1 = SHA1.Create())
+            {
+                var key = sha1.ComputeHash(bytes);
+
+                return Convert.ToBase64String(key);
+            }
         }
 
         // As server

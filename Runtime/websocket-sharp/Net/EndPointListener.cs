@@ -247,10 +247,15 @@ namespace UnityWebSocketSharp.Net
 
                 if (File.Exists(cer) && File.Exists(key))
                 {
-                    var cert = new X509Certificate2(cer);
-                    cert.PrivateKey = createRSAFromFile(key);
-
-                    return cert;
+#if NET9_0_OR_GREATER
+                    // The X509Certificate2 constructors are obsolete (SYSLIB0057); the loader needs .NET 9.
+                    using (var publicCert = X509CertificateLoader.LoadCertificateFromFile(cer))
+#else
+                    using (var publicCert = new X509Certificate2(cer))
+#endif
+                    {
+                        return publicCert.CopyWithPrivateKey(createRSAFromFile(key));
+                    }
                 }
             }
             catch

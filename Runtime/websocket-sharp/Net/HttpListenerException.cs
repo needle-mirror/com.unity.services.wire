@@ -68,6 +68,9 @@ namespace UnityWebSocketSharp.Net
         /// A <see cref="StreamingContext"/> that specifies the source for
         /// the deserialization.
         /// </param>
+#if NET8_0_OR_GREATER
+        [Obsolete(DiagnosticId = "SYSLIB0051")]
+#endif
         protected HttpListenerException(
             SerializationInfo serializationInfo, StreamingContext streamingContext
         )
